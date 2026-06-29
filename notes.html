@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Notes - EduBook Hub</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-logo">📚</div>
+          <span class="brand-text">EduBook Hub</span>
+        </div>
+        <button class="sidebar-toggle-btn" id="sidebar-toggle">☰</button>
+      </div>
+
+      <nav class="sidebar-menu">
+        <div class="menu-category">Main Navigation</div>
+        <a href="dashboard.html" class="menu-item" data-view="dashboard"><span class="menu-icon">📊</span><span>Dashboard</span></a>
+        <a href="books.html" class="menu-item" data-view="books"><span class="menu-icon">📖</span><span>Books</span></a>
+        <a href="library.html" class="menu-item" data-view="library"><span class="menu-icon">🏛️</span><span>My Library</span></a>
+        <a href="notes.html" class="menu-item active" data-view="notes"><span class="menu-icon">📝</span><span>Notes</span></a>
+        <a href="learning.html" class="menu-item" data-view="learning"><span class="menu-icon">🎓</span><span>Learning</span></a>
+
+        <div class="menu-category">System</div>
+        <a href="notifications.html" class="menu-item" data-view="notifications"><span class="menu-icon">🔔</span><span>Notifications</span></a>
+        <a href="analytics.html" class="menu-item" data-view="analytics"><span class="menu-icon">📈</span><span>Analytics</span></a>
+        <a href="dashboard.html" class="menu-item" data-view="settings"><span class="menu-icon">⚙️</span><span>Settings</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a class="menu-item" id="logout-btn" style="color: var(--danger);"><span class="menu-icon">🚪</span><span>Logout</span></a>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="top-navbar">
+        <div class="navbar-search">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="Search study notes, lectures...">
+        </div>
+        <div class="navbar-actions">
+          <button class="icon-btn theme-toggle-btn">🌙</button>
+          <a href="notifications.html" class="icon-btn">🔔<span class="badge-dot"></span></a>
+          <div class="user-profile-menu">
+            <div class="profile-avatar"><img id="user-avatar-img" src="" alt="Avatar"></div>
+            <div class="profile-info">
+              <span class="profile-name" id="user-profile-name">User</span>
+              <span class="profile-role-badge" id="user-profile-role">Student</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Lecture Notes & PDF Hub</h1>
+            <p class="page-subtitle">Access course notes uploaded by faculty and top-performing peers.</p>
+          </div>
+          <button class="btn-primary" onclick="openUploadModal()" style="width: auto; padding: 10px 20px;">📤 Upload PDF Note</button>
+        </div>
+
+        <!-- Filters Toolbar -->
+        <div class="filter-toolbar glass-panel" style="padding: 16px 20px;">
+          <select class="filter-select">
+            <option>All Departments</option>
+            <option>Computer Science</option>
+            <option>Information Technology</option>
+            <option>Electronics</option>
+          </select>
+          <select class="filter-select">
+            <option>All Semesters</option>
+            <option>Semester 1</option>
+            <option>Semester 2</option>
+            <option>Semester 3</option>
+            <option>Semester 4</option>
+          </select>
+          <select class="filter-select">
+            <option>All Subjects</option>
+            <option>Data Structures</option>
+            <option>Operating Systems</option>
+            <option>Database Systems</option>
+          </select>
+        </div>
+
+        <!-- Notes List -->
+        <div class="section-card glass-panel">
+          <div class="section-title">Recently Uploaded Notes</div>
+          <div class="item-list">
+            <div class="item-row">
+              <div class="item-meta">
+                <div class="item-badge-icon">📄</div>
+                <div>
+                  <div class="item-title">Data Structures & Algorithms - Trees & Graphs Notes</div>
+                  <div class="item-sub">Uploaded by Prof. Vance • Computer Science • Semester 4 • PDF (2.4 MB)</div>
+                </div>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button class="btn-primary" onclick="previewPdf('Trees & Graphs Notes')" style="width: auto; padding: 6px 12px; font-size: 0.8rem; background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-color);">Preview</button>
+                <button class="btn-primary" onclick="downloadPdf('Trees & Graphs Notes')" style="width: auto; padding: 6px 12px; font-size: 0.8rem;">Download</button>
+              </div>
+            </div>
+
+            <div class="item-row">
+              <div class="item-meta">
+                <div class="item-badge-icon">📄</div>
+                <div>
+                  <div class="item-title">Operating Systems - Memory Management Cheat Sheet</div>
+                  <div class="item-sub">Uploaded by Sarah Jenkins • Computer Science • Semester 4 • PDF (1.1 MB)</div>
+                </div>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button class="btn-primary" onclick="previewPdf('Memory Management Cheat Sheet')" style="width: auto; padding: 6px 12px; font-size: 0.8rem; background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-color);">Preview</button>
+                <button class="btn-primary" onclick="downloadPdf('Memory Management Cheat Sheet')" style="width: auto; padding: 6px 12px; font-size: 0.8rem;">Download</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Upload Note Modal -->
+  <div class="modal-overlay" id="upload-note-modal">
+    <div class="modal-content glass-panel">
+      <button class="modal-close-btn" onclick="closeModal('upload-note-modal')">✕</button>
+      <h2 style="margin-bottom: 16px;">Upload Study Material (PDF)</h2>
+      <form id="upload-note-form" class="auth-form">
+        <div class="form-group">
+          <label class="form-label">Note Title *</label>
+          <input type="text" id="note-title" class="form-control" placeholder="e.g. Chapter 3 Lecture Summary" required style="padding-left: 16px;">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Select PDF File *</label>
+          <input type="file" accept="application/pdf" class="form-control" required style="padding-left: 16px;">
+        </div>
+        <button type="submit" class="btn-primary" style="margin-top: 12px;">Upload to Firebase Storage</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/modules.js"></script>
+</body>
+</html>

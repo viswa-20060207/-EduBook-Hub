@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - EduBook Hub</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#6366f1">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-logo">📚</div>
+          <span class="brand-text">EduBook Hub</span>
+        </div>
+        <button class="sidebar-toggle-btn" id="sidebar-toggle">☰</button>
+      </div>
+
+      <nav class="sidebar-menu">
+        <div class="menu-category">Main Navigation</div>
+        <a href="dashboard.html" class="menu-item active" data-view="dashboard"><span class="menu-icon">📊</span><span>Dashboard</span></a>
+        <a href="books.html" class="menu-item" data-view="books"><span class="menu-icon">📖</span><span>Books</span></a>
+        <a href="library.html" class="menu-item" data-view="library"><span class="menu-icon">🏛️</span><span>My Library</span></a>
+        <a href="notes.html" class="menu-item" data-view="notes"><span class="menu-icon">📝</span><span>Notes</span></a>
+        <a href="learning.html" class="menu-item" data-view="learning"><span class="menu-icon">🎓</span><span>Learning</span></a>
+
+        <div class="menu-category">System</div>
+        <a href="notifications.html" class="menu-item" data-view="notifications"><span class="menu-icon">🔔</span><span>Notifications</span></a>
+        <a href="analytics.html" class="menu-item" data-view="analytics"><span class="menu-icon">📈</span><span>Analytics</span></a>
+        <a href="dashboard.html" class="menu-item" data-view="settings"><span class="menu-icon">⚙️</span><span>Settings</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a class="menu-item" id="logout-btn" style="color: var(--danger);"><span class="menu-icon">🚪</span><span>Logout</span></a>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="top-navbar">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <div class="navbar-search">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Search (Ctrl + K)...">
+          </div>
+          <button class="icon-btn" id="voice-search-btn" title="Voice Search">🎙️</button>
+        </div>
+
+        <div class="navbar-actions">
+          <button class="icon-btn theme-toggle-btn">🌙</button>
+          <a href="notifications.html" class="icon-btn">🔔<span class="badge-dot"></span></a>
+          <div class="user-profile-menu">
+            <div class="profile-avatar"><img id="user-avatar-img" src="" alt="Avatar"></div>
+            <div class="profile-info">
+              <span class="profile-name" id="user-profile-name">User</span>
+              <span class="profile-role-badge" id="user-profile-role">Student</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area" id="dashboard-dynamic-content">
+        <div class="skeleton" style="width: 100%; height: 200px;"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Admin Add Book Modal -->
+  <div class="modal-overlay" id="admin-add-book-modal">
+    <div class="modal-content glass-panel">
+      <button class="modal-close-btn" onclick="closeModal('admin-add-book-modal')">✕</button>
+      <h2 style="margin-bottom: 16px;">Librarian: Add New Book</h2>
+      <form id="admin-add-book-form" class="auth-form">
+        <div class="form-group">
+          <label class="form-label">Book Title</label>
+          <input type="text" id="admin-book-title" class="form-control" required style="padding-left: 16px;">
+        </div>
+        <button type="submit" class="btn-primary" style="margin-top: 12px;">Save Book</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Staff Create Assignment Modal -->
+  <div class="modal-overlay" id="staff-assignment-modal">
+    <div class="modal-content glass-panel">
+      <button class="modal-close-btn" onclick="closeModal('staff-assignment-modal')">✕</button>
+      <h2 style="margin-bottom: 16px;">Staff: Create Assignment</h2>
+      <form id="staff-assignment-form" class="auth-form">
+        <div class="form-group">
+          <label class="form-label">Assignment Title</label>
+          <input type="text" id="assignment-title" class="form-control" required style="padding-left: 16px;">
+        </div>
+        <button type="submit" class="btn-primary" style="margin-top: 12px;">Publish Assignment</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/dashboard.js"></script>
+  <script type="module" src="js/modules.js"></script>
+  <script type="module" src="js/admin.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(err => console.log('SW registration failed', err));
+      });
+    }
+  </script>
+</body>
+</html>

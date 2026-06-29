@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Library - EduBook Hub</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-logo">📚</div>
+          <span class="brand-text">EduBook Hub</span>
+        </div>
+        <button class="sidebar-toggle-btn" id="sidebar-toggle">☰</button>
+      </div>
+
+      <nav class="sidebar-menu">
+        <div class="menu-category">Main Navigation</div>
+        <a href="dashboard.html" class="menu-item" data-view="dashboard"><span class="menu-icon">📊</span><span>Dashboard</span></a>
+        <a href="books.html" class="menu-item" data-view="books"><span class="menu-icon">📖</span><span>Books</span></a>
+        <a href="library.html" class="menu-item active" data-view="library"><span class="menu-icon">🏛️</span><span>My Library</span></a>
+        <a href="notes.html" class="menu-item" data-view="notes"><span class="menu-icon">📝</span><span>Notes</span></a>
+        <a href="learning.html" class="menu-item" data-view="learning"><span class="menu-icon">🎓</span><span>Learning</span></a>
+
+        <div class="menu-category">System</div>
+        <a href="notifications.html" class="menu-item" data-view="notifications"><span class="menu-icon">🔔</span><span>Notifications</span></a>
+        <a href="analytics.html" class="menu-item" data-view="analytics"><span class="menu-icon">📈</span><span>Analytics</span></a>
+        <a href="dashboard.html" class="menu-item" data-view="settings"><span class="menu-icon">⚙️</span><span>Settings</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a class="menu-item" id="logout-btn" style="color: var(--danger);"><span class="menu-icon">🚪</span><span>Logout</span></a>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="top-navbar">
+        <div class="navbar-search">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="Search my library records...">
+        </div>
+        <div class="navbar-actions">
+          <button class="icon-btn theme-toggle-btn">🌙</button>
+          <a href="notifications.html" class="icon-btn">🔔<span class="badge-dot"></span></a>
+          <div class="user-profile-menu">
+            <div class="profile-avatar"><img id="user-avatar-img" src="" alt="Avatar"></div>
+            <div class="profile-info">
+              <span class="profile-name" id="user-profile-name">User</span>
+              <span class="profile-role-badge" id="user-profile-role">Student</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">My Borrowed Library</h1>
+            <p class="page-subtitle">Track your active loans, renewal deadlines, and return history.</p>
+          </div>
+          <button class="btn-primary" id="scan-qr-btn" style="width: auto; padding: 10px 20px;">📷 Scan QR / Barcode</button>
+        </div>
+
+        <!-- Fine & Loan Summary -->
+        <div class="stats-grid">
+          <div class="stat-card glass-panel">
+            <div class="stat-info">
+              <div class="stat-label">Active Loans</div>
+              <div class="stat-value">2 Books</div>
+              <div class="stat-trend positive">Due in 5 days</div>
+            </div>
+            <div class="stat-icon-wrapper">📘</div>
+          </div>
+          <div class="stat-card glass-panel">
+            <div class="stat-info">
+              <div class="stat-label">Fine Status</div>
+              <div class="stat-value">$0.00</div>
+              <div class="stat-trend positive">✓ No outstanding fines</div>
+            </div>
+            <div class="stat-icon-wrapper">💰</div>
+          </div>
+        </div>
+
+        <!-- Active Loans Section -->
+        <div class="section-card glass-panel">
+          <div class="section-title">Currently Borrowed Books</div>
+          <div class="item-list">
+            <div class="item-row">
+              <div class="item-meta">
+                <div class="item-badge-icon">📘</div>
+                <div>
+                  <div class="item-title">Clean Code: A Handbook of Agile Software Craftsmanship</div>
+                  <div class="item-sub">Borrowed: June 15, 2026 • <strong>Due Date: July 05, 2026</strong></div>
+                </div>
+              </div>
+              <button class="btn-primary" onclick="renewBookAction('Clean Code')" style="width: auto; padding: 8px 16px;">Renew Book</button>
+            </div>
+            <div class="item-row">
+              <div class="item-meta">
+                <div class="item-badge-icon">📙</div>
+                <div>
+                  <div class="item-title">Introduction to Algorithms (CLRS)</div>
+                  <div class="item-sub">Borrowed: June 20, 2026 • <strong>Due Date: July 10, 2026</strong></div>
+                </div>
+              </div>
+              <button class="btn-primary" onclick="renewBookAction('Introduction to Algorithms')" style="width: auto; padding: 8px 16px;">Renew Book</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Returned History -->
+        <div class="section-card glass-panel">
+          <div class="section-title">Borrowing History & Returned Books</div>
+          <div class="item-list">
+            <div class="item-row">
+              <div class="item-meta">
+                <div class="item-badge-icon">📗</div>
+                <div>
+                  <div class="item-title">Principles of Financial Accounting</div>
+                  <div class="item-sub">Returned on May 28, 2026 • Fine Paid: $0.00</div>
+                </div>
+              </div>
+              <span class="stat-trend positive">Completed</span>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- QR Code Borrow Modal -->
+  <div class="modal-overlay" id="qr-modal">
+    <div class="modal-content glass-panel" style="text-align: center;">
+      <button class="modal-close-btn" onclick="closeModal('qr-modal')">✕</button>
+      <h2 style="margin-bottom: 12px;">QR & Barcode Scanner</h2>
+      <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 20px;">Align the physical book barcode or library kiosk QR code within the frame.</p>
+      <div style="width: 220px; height: 220px; margin: 0 auto 20px auto; border: 3px dashed var(--accent-primary); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 3rem;">
+        📷
+      </div>
+      <button class="btn-primary" onclick="closeModal('qr-modal')" style="width: 100%;">Simulate Scan Success</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/modules.js"></script>
+</body>
+</html>

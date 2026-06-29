@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Books Catalog - EduBook Hub</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-logo">📚</div>
+          <span class="brand-text">EduBook Hub</span>
+        </div>
+        <button class="sidebar-toggle-btn" id="sidebar-toggle">☰</button>
+      </div>
+
+      <nav class="sidebar-menu">
+        <div class="menu-category">Main Navigation</div>
+        <a href="dashboard.html" class="menu-item" data-view="dashboard"><span class="menu-icon">📊</span><span>Dashboard</span></a>
+        <a href="books.html" class="menu-item active" data-view="books"><span class="menu-icon">📖</span><span>Books</span></a>
+        <a href="library.html" class="menu-item" data-view="library"><span class="menu-icon">🏛️</span><span>My Library</span></a>
+        <a href="notes.html" class="menu-item" data-view="notes"><span class="menu-icon">📝</span><span>Notes</span></a>
+        <a href="learning.html" class="menu-item" data-view="learning"><span class="menu-icon">🎓</span><span>Learning</span></a>
+
+        <div class="menu-category">System</div>
+        <a href="notifications.html" class="menu-item" data-view="notifications"><span class="menu-icon">🔔</span><span>Notifications</span></a>
+        <a href="analytics.html" class="menu-item" data-view="analytics"><span class="menu-icon">📈</span><span>Analytics</span></a>
+        <a href="dashboard.html" class="menu-item" data-view="settings"><span class="menu-icon">⚙️</span><span>Settings</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a class="menu-item" id="logout-btn" style="color: var(--danger);"><span class="menu-icon">🚪</span><span>Logout</span></a>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="top-navbar">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <div class="navbar-search">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="book-search" placeholder="Search books (Ctrl + K)...">
+          </div>
+          <button class="icon-btn" id="voice-search-btn" title="Voice Search">🎙️</button>
+        </div>
+
+        <div class="navbar-actions">
+          <button class="icon-btn theme-toggle-btn">🌙</button>
+          <a href="notifications.html" class="icon-btn">🔔<span class="badge-dot"></span></a>
+          <div class="user-profile-menu">
+            <div class="profile-avatar"><img id="user-avatar-img" src="" alt="Avatar"></div>
+            <div class="profile-info">
+              <span class="profile-name" id="user-profile-name">User</span>
+              <span class="profile-role-badge" id="user-profile-role">Student</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Digital Books Library</h1>
+            <p class="page-subtitle">Explore, borrow, and bookmark thousands of academic publications.</p>
+          </div>
+          <button class="btn-primary" onclick="triggerAiRecommendation()" style="width: auto; padding: 10px 20px; background: var(--accent-gradient);">✨ AI Book Recommendations</button>
+        </div>
+
+        <div class="filter-toolbar glass-panel" style="padding: 16px 20px;">
+          <select id="book-category-filter" class="filter-select">
+            <option value="All">All Categories</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Artificial Intelligence">Artificial Intelligence</option>
+            <option value="Business">Business & Management</option>
+          </select>
+          <select class="filter-select">
+            <option value="popular">Sort by: Popular</option>
+            <option value="recent">Sort by: Recently Added</option>
+            <option value="recommended">Sort by: Recommended</option>
+          </select>
+        </div>
+
+        <div class="books-grid" id="books-grid-container"></div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="book-details-modal">
+    <div class="modal-content glass-panel">
+      <button class="modal-close-btn" onclick="closeModal('book-details-modal')">✕</button>
+      <div id="modal-book-content"></div>
+    </div>
+  </div>
+
+  <!-- AI Recommendation Modal -->
+  <div class="modal-overlay" id="ai-recommendation-modal">
+    <div class="modal-content glass-panel">
+      <button class="modal-close-btn" onclick="closeModal('ai-recommendation-modal')">✕</button>
+      <h2 style="margin-bottom: 12px;">✨ AI Smart Recommendations</h2>
+      <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px;">Based on your reading history in Computer Science & Algorithms:</p>
+      <div class="item-list">
+        <div class="item-row">
+          <div class="item-meta">
+            <div class="item-badge-icon">🤖</div>
+            <div>
+              <div class="item-title">Deep Learning with Python</div>
+              <div class="item-sub">98% Match for your current curriculum</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/modules.js"></script>
+</body>
+</html>

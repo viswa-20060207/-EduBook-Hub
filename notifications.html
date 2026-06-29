@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications - EduBook Hub</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-logo">📚</div>
+          <span class="brand-text">EduBook Hub</span>
+        </div>
+        <button class="sidebar-toggle-btn" id="sidebar-toggle">☰</button>
+      </div>
+
+      <nav class="sidebar-menu">
+        <div class="menu-category">Main Navigation</div>
+        <a href="dashboard.html" class="menu-item" data-view="dashboard"><span class="menu-icon">📊</span><span>Dashboard</span></a>
+        <a href="books.html" class="menu-item" data-view="books"><span class="menu-icon">📖</span><span>Books</span></a>
+        <a href="library.html" class="menu-item" data-view="library"><span class="menu-icon">🏛️</span><span>My Library</span></a>
+        <a href="notes.html" class="menu-item" data-view="notes"><span class="menu-icon">📝</span><span>Notes</span></a>
+        <a href="learning.html" class="menu-item" data-view="learning"><span class="menu-icon">🎓</span><span>Learning</span></a>
+
+        <div class="menu-category">System</div>
+        <a href="notifications.html" class="menu-item active" data-view="notifications"><span class="menu-icon">🔔</span><span>Notifications</span></a>
+        <a href="analytics.html" class="menu-item" data-view="analytics"><span class="menu-icon">📈</span><span>Analytics</span></a>
+        <a href="dashboard.html" class="menu-item" data-view="settings"><span class="menu-icon">⚙️</span><span>Settings</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a class="menu-item" id="logout-btn" style="color: var(--danger);"><span class="menu-icon">🚪</span><span>Logout</span></a>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="top-navbar">
+        <div class="navbar-search">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="Search notifications...">
+        </div>
+        <div class="navbar-actions">
+          <button class="icon-btn theme-toggle-btn">🌙</button>
+          <a href="notifications.html" class="icon-btn">🔔<span class="badge-dot"></span></a>
+          <div class="user-profile-menu">
+            <div class="profile-avatar"><img id="user-avatar-img" src="" alt="Avatar"></div>
+            <div class="profile-info">
+              <span class="profile-name" id="user-profile-name">User</span>
+              <span class="profile-role-badge" id="user-profile-role">Student</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Notifications Center</h1>
+            <p class="page-subtitle">Stay informed on assignment deadlines, library book returns, and academic updates.</p>
+          </div>
+          <button class="btn-primary" id="mark-all-read" style="width: auto; padding: 10px 20px;">✓ Mark All as Read</button>
+        </div>
+
+        <div class="section-card glass-panel">
+          <div class="item-list">
+            <!-- Assignment Alert -->
+            <div class="item-row">
+              <div class="item-meta">
+                <div class="item-badge-icon" style="color: var(--warning);">📋</div>
+                <div>
+                  <div class="item-title">
+                    Assignment Due Alert: Data Science Lab Assignment
+                    <span class="unread-badge" style="display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--accent-primary); margin-left:6px;"></span>
+                  </div>
+                  <div class="item-sub">Due Tomorrow at 11:59 PM • Computer Science Batch B</div>
+                </div>
+              </div>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">2 hours ago</span>
+            </div>
+
+            <!-- Book Due Alert -->
+            <div class="item-row">
+              <div class="item-meta">
+                <div class="item-badge-icon" style="color: var(--danger);">⏰</div>
+                <div>
+                  <div class="item-title">Book Renewal Reminder: Clean Code</div>
+                  <div class="item-sub">Due in 5 days (July 05, 2026). Avoid overdue fines by renewing online.</div>
+                </div>
+              </div>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">5 hours ago</span>
+            </div>
+
+            <!-- New Book Added -->
+            <div class="item-row">
+              <div class="item-meta">
+                <div class="item-badge-icon" style="color: var(--success);">📘</div>
+                <div>
+                  <div class="item-title">New Arrival in Library: Artificial Intelligence (3rd Edition)</div>
+                  <div class="item-sub">Added to catalog by Head Librarian. 5 copies available for borrowing.</div>
+                </div>
+              </div>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">Yesterday</span>
+            </div>
+
+            <!-- Announcement -->
+            <div class="item-row">
+              <div class="item-meta">
+                <div class="item-badge-icon" style="color: var(--info);">📢</div>
+                <div>
+                  <div class="item-title">Campus Announcement: Summer Internship Fair</div>
+                  <div class="item-sub">Registrations open for tech companies on July 10th.</div>
+                </div>
+              </div>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">3 days ago</span>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/modules.js"></script>
+</body>
+</html>

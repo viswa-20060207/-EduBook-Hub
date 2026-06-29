@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduBook Hub - Smart Digital Library & LMS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .loading-screen {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+    .spinner {
+      width: 48px;
+      height: 48px;
+      border: 4px solid var(--border-color);
+      border-top: 4px solid var(--accent-primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="loading-screen">
+    <div class="brand-icon" style="width: 64px; height: 64px; font-size: 2rem;">📖</div>
+    <h2 style="font-family: var(--font-heading); font-size: 1.8rem; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">EduBook Hub</h2>
+    <div class="spinner"></div>
+    <p style="color: var(--text-secondary); font-size: 0.9rem;">Verifying authentication session...</p>
+  </div>
+
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>
