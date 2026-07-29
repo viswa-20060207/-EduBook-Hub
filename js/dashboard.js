@@ -4,7 +4,6 @@
 
 import { StorageManager, showToast } from './main.js';
 import { handleLogout } from './auth.js';
-import { db, collection, getDocs, query, where } from './firebase.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   initDashboard();
@@ -12,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function initDashboard() {
   const currentUser = StorageManager.getCurrentUser() || {
-    fullName: 'Alex Morgan',
+    fullName: 'VISWA',
     role: 'Student',
     department: 'Computer Science & Engineering',
     email: 'alex.morgan@edubook.edu',
@@ -47,7 +46,7 @@ function initTheme() {
 function initSidebar() {
   const sidebar = document.querySelector('.sidebar');
   const toggleBtn = document.getElementById('sidebar-toggle');
-  
+
   if (toggleBtn && sidebar) {
     toggleBtn.addEventListener('click', () => sidebar.classList.toggle('collapsed'));
   }
@@ -68,7 +67,7 @@ function renderUserProfile(user) {
   if (logoutBtn) logoutBtn.addEventListener('click', handleLogout);
 }
 
-async function renderRoleDashboard(user) {
+function renderRoleDashboard(user) {
   const container = document.getElementById('dashboard-dynamic-content');
   if (!container) return;
 
@@ -76,183 +75,156 @@ async function renderRoleDashboard(user) {
   let statsHTML = '';
   let mainContentHTML = '';
 
-  try {
-    if (role === 'Student') {
-      let borrowedCount = 0;
-      let assignCount = 0;
-      if (user.uid) {
-        const q = query(collection(db, 'borrowRequests'), where('studentId', '==', user.uid));
-        const snap = await getDocs(q);
-        borrowedCount = snap.size;
-      }
-      const assignSnap = await getDocs(collection(db, 'assignments'));
-      assignCount = assignSnap.size;
+  if (role === 'Student') {
+    statsHTML = `
+      <div class="stat-card glass-panel">
+        <div class="stat-info">
+          <div class="stat-label">Books Borrowed</div>
+          <div class="stat-value">5</div>
+          <div class="stat-trend positive">↑ 2 Active due this week</div>
+        </div>
+        <div class="stat-icon-wrapper">📚</div>
+      </div>
+      <div class="stat-card glass-panel">
+        <div class="stat-info">
+          <div class="stat-label">Reading Progress</div>
+          <div class="stat-value">78%</div>
+          <div class="stat-trend positive">↑ 12% from last week</div>
+        </div>
+        <div class="stat-icon-wrapper">📖</div>
+      </div>
+      <div class="stat-card glass-panel">
+        <div class="stat-info">
+          <div class="stat-label">Downloaded Notes</div>
+          <div class="stat-value">24</div>
+          <div class="stat-trend">Across 4 subjects</div>
+        </div>
+        <div class="stat-icon-wrapper">📝</div>
+      </div>
+      <div class="stat-card glass-panel">
+        <div class="stat-info">
+          <div class="stat-label">Assignments Due</div>
+          <div class="stat-value">3</div>
+          <div class="stat-trend negative">⚡ 1 due tomorrow</div>
+        </div>
+        <div class="stat-icon-wrapper">📋</div>
+      </div>
+    `;
 
-      statsHTML = `
-        <div class="stat-card glass-panel">
-          <div class="stat-info">
-            <div class="stat-label">Books Requested</div>
-            <div class="stat-value">${borrowedCount}</div>
-            <div class="stat-trend positive">From Firebase Firestore</div>
-          </div>
-          <div class="stat-icon-wrapper">📚</div>
-        </div>
-        <div class="stat-card glass-panel">
-          <div class="stat-info">
-            <div class="stat-label">Reading Progress</div>
-            <div class="stat-value">78%</div>
-            <div class="stat-trend positive">↑ 12% from last week</div>
-          </div>
-          <div class="stat-icon-wrapper">📖</div>
-        </div>
-        <div class="stat-card glass-panel">
-          <div class="stat-info">
-            <div class="stat-label">Downloaded Notes</div>
-            <div class="stat-value">24</div>
-            <div class="stat-trend">Across 4 subjects</div>
-          </div>
-          <div class="stat-icon-wrapper">📝</div>
-        </div>
-        <div class="stat-card glass-panel">
-          <div class="stat-info">
-            <div class="stat-label">Assignments Due</div>
-            <div class="stat-value">${assignCount}</div>
-            <div class="stat-trend negative">From Firebase Firestore</div>
-          </div>
-          <div class="stat-icon-wrapper">📋</div>
-        </div>
-      `;
-
-      mainContentHTML = `
-        <div class="dashboard-grid">
-          <div class="left-column">
-            <div class="section-card glass-panel">
-              <div class="section-title">
-                <span>Continue Reading</span>
-                <a href="books.html" class="view-all-link">View All</a>
-              </div>
-              <div class="item-list">
-                <div class="item-row">
-                  <div class="item-meta">
-                    <div class="item-badge-icon">📘</div>
-                    <div>
-                      <div class="item-title">Data Structures & Algorithms in Java</div>
-                      <div class="item-sub">Chapter 4: Binary Search Trees • Page 142 of 380</div>
-                    </div>
+    mainContentHTML = `
+      <div class="dashboard-grid">
+        <div class="left-column">
+          <div class="section-card glass-panel">
+            <div class="section-title">
+              <span>Continue Reading</span>
+              <a href="books.html" class="view-all-link">View All</a>
+            </div>
+            <div class="item-list">
+              <div class="item-row">
+                <div class="item-meta">
+                  <div class="item-badge-icon">📘</div>
+                  <div>
+                    <div class="item-title">Data Structures & Algorithms in Java</div>
+                    <div class="item-sub">Chapter 4: Binary Search Trees • Page 142 of 380</div>
                   </div>
-                  <button class="btn-primary" style="padding: 6px 14px; font-size: 0.8rem; width: auto;">Resume</button>
                 </div>
-              </div>
-            </div>
-
-            <!-- Student Achievements & Badges -->
-            <div class="section-card glass-panel">
-              <div class="section-title">Achievements & Certificates</div>
-              <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-                <div style="padding: 14px; border-radius: var(--radius-md); background: var(--bg-primary); text-align: center; flex: 1; min-width: 130px;">
-                  <div style="font-size: 2rem;">🏆</div>
-                  <div style="font-weight: 700; font-size: 0.85rem; margin-top: 4px;">Top Reader</div>
-                  <div style="font-size: 0.75rem; color: var(--text-secondary);">Read 10+ Books</div>
-                </div>
-                <div style="padding: 14px; border-radius: var(--radius-md); background: var(--bg-primary); text-align: center; flex: 1; min-width: 130px;">
-                  <div style="font-size: 2rem;">📜</div>
-                  <div style="font-weight: 700; font-size: 0.85rem; margin-top: 4px;">JavaScript Master</div>
-                  <div style="font-size: 0.75rem; color: var(--text-secondary);">Course Certified</div>
-                </div>
+                <button class="btn-primary" style="padding: 6px 14px; font-size: 0.8rem; width: auto;">Resume</button>
               </div>
             </div>
           </div>
 
-          <div class="right-column">
-            <div class="section-card glass-panel">
-              <div class="section-title">Academic Calendar</div>
-              <div class="calendar-widget">
-                <div class="calendar-header">
-                  <span>June 2026</span>
-                  <div>‹ ›</div>
-                </div>
-                <div class="calendar-days">
-                  <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
-                </div>
-                <div class="calendar-grid">
-                  <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
-                  <span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span>
-                  <span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span>
-                  <span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span>
-                  <span class="calendar-date active">29</span><span>30</span>
-                </div>
+          <!-- Student Achievements & Badges -->
+          <div class="section-card glass-panel">
+            <div class="section-title">Achievements & Certificates</div>
+            <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+              <div style="padding: 14px; border-radius: var(--radius-md); background: var(--bg-primary); text-align: center; flex: 1; min-width: 130px;">
+                <div style="font-size: 2rem;">🏆</div>
+                <div style="font-weight: 700; font-size: 0.85rem; margin-top: 4px;">Top Reader</div>
+                <div style="font-size: 0.75rem; color: var(--text-secondary);">Read 10+ Books</div>
+              </div>
+              <div style="padding: 14px; border-radius: var(--radius-md); background: var(--bg-primary); text-align: center; flex: 1; min-width: 130px;">
+                <div style="font-size: 2rem;">📜</div>
+                <div style="font-weight: 700; font-size: 0.85rem; margin-top: 4px;">JavaScript Master</div>
+                <div style="font-size: 0.75rem; color: var(--text-secondary);">Course Certified</div>
               </div>
             </div>
           </div>
         </div>
-      `;
 
-    } else if (role === 'Staff') {
-      const assignSnap = await getDocs(collection(db, 'assignments'));
-      const assignCount = assignSnap.size;
+        <div class="right-column">
+          <div class="section-card glass-panel">
+            <div class="section-title">Academic Calendar</div>
+            <div class="calendar-widget">
+              <div class="calendar-header">
+                <span>June 2026</span>
+                <div>‹ ›</div>
+              </div>
+              <div class="calendar-days">
+                <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+              </div>
+              <div class="calendar-grid">
+                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+                <span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span>
+                <span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span>
+                <span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span>
+                <span class="calendar-date active">29</span><span>30</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
 
-      statsHTML = `
-        <div class="stat-card glass-panel">
-          <div class="stat-info">
-            <div class="stat-label">Uploaded Notes</div>
-            <div class="stat-value">38</div>
-          </div>
-          <div class="stat-icon-wrapper">📤</div>
+  } else if (role === 'Staff') {
+    statsHTML = `
+      <div class="stat-card glass-panel">
+        <div class="stat-info">
+          <div class="stat-label">Uploaded Notes</div>
+          <div class="stat-value">38</div>
         </div>
-        <div class="stat-card glass-panel">
-          <div class="stat-info">
-            <div class="stat-label">Active Assignments</div>
-            <div class="stat-value">${assignCount}</div>
-            <div class="stat-trend positive">From Firebase Firestore</div>
-          </div>
-          <div class="stat-icon-wrapper">📝</div>
+        <div class="stat-icon-wrapper">📤</div>
+      </div>
+      <div class="stat-card glass-panel">
+        <div class="stat-info">
+          <div class="stat-label">Active Assignments</div>
+          <div class="stat-value">12</div>
         </div>
-      `;
-      mainContentHTML = `
-        <div style="margin-bottom: 20px;">
-          <button class="btn-primary" onclick="window.openModal('staff-assignment-modal')" style="width: auto; padding: 10px 20px;">+ Create Assignment</button>
+        <div class="stat-icon-wrapper">📝</div>
+      </div>
+    `;
+    mainContentHTML = `
+      <div style="margin-bottom: 20px;">
+        <button class="btn-primary" onclick="window.openModal('staff-assignment-modal')" style="width: auto; padding: 10px 20px;">+ Create Assignment</button>
+      </div>
+    `;
+  } else if (role === 'Librarian') {
+    statsHTML = `
+      <div class="stat-card glass-panel">
+        <div class="stat-info">
+          <div class="stat-label">Total Books</div>
+          <div class="stat-value">14,280</div>
         </div>
-      `;
-    } else if (role === 'Librarian') {
-      const booksSnap = await getDocs(collection(db, 'books'));
-      const booksCount = booksSnap.size;
-
-      const reqSnap = await getDocs(collection(db, 'borrowRequests'));
-      const reqCount = reqSnap.size;
-
-      statsHTML = `
-        <div class="stat-card glass-panel">
-          <div class="stat-info">
-            <div class="stat-label">Total Books</div>
-            <div class="stat-value">${booksCount}</div>
-            <div class="stat-trend positive">From Firebase Firestore</div>
-          </div>
-          <div class="stat-icon-wrapper">📚</div>
+        <div class="stat-icon-wrapper">📚</div>
+      </div>
+      <div class="stat-card glass-panel">
+        <div class="stat-info">
+          <div class="stat-label">Borrow Requests</div>
+          <div class="stat-value">18</div>
         </div>
-        <div class="stat-card glass-panel">
-          <div class="stat-info">
-            <div class="stat-label">Borrow Requests</div>
-            <div class="stat-value">${reqCount}</div>
-            <div class="stat-trend positive">From Firebase Firestore</div>
-          </div>
-          <div class="stat-icon-wrapper">🔄</div>
-        </div>
-      `;
-      mainContentHTML = `
-        <div style="margin-bottom: 20px; display: flex; gap: 12px;">
-          <button class="btn-primary" onclick="window.openModal('admin-add-book-modal')" style="width: auto; padding: 10px 20px;">+ Add New Book</button>
-        </div>
-      `;
-    }
-  } catch (error) {
-    console.error('Dashboard Error:', error);
-    showToast('Error', 'Failed to load dashboard data from database.', 'error');
+        <div class="stat-icon-wrapper">🔄</div>
+      </div>
+    `;
+    mainContentHTML = `
+      <div style="margin-bottom: 20px; display: flex; gap: 12px;">
+        <button class="btn-primary" onclick="window.openModal('admin-add-book-modal')" style="width: auto; padding: 10px 20px;">+ Add New Book</button>
+      </div>
+    `;
   }
 
   container.innerHTML = `
     <div class="page-header">
       <div>
-        <h1 class="page-title">Welcome back, ${user.fullName ? user.fullName.split(' ')[0] : 'User'} 👋</h1>
+        <h1 class="page-title">Welcome back, ${user.fullName.split(' ')[0]} 👋</h1>
         <p class="page-subtitle">${role} Portal • ${user.department || 'EduBook Central'}</p>
       </div>
     </div>
@@ -329,14 +301,14 @@ function renderSettingsView(user) {
   });
 }
 
-window.confirmDeleteAccount = function() {
+window.confirmDeleteAccount = function () {
   if (confirm("Are you sure you want to permanently delete your EduBook Hub account? This action cannot be undone.")) {
     showToast('Account Deleted', 'Account data removed.', 'warning');
     setTimeout(() => window.location.href = 'login.html', 1500);
   }
 };
 
-window.openModal = function(modalId) {
+window.openModal = function (modalId) {
   const modal = document.getElementById(modalId);
   if (modal) modal.classList.add('active');
 };

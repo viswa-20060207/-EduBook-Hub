@@ -1,5 +1,7 @@
 # 📚 EduBook Hub
 
+**[Live Demo](https://edu-book-hub.vercel.app/)**
+
 **EduBook Hub** is a modern, full-stack Digital Library and Learning Management System (LMS) designed to streamline educational resources for students, staff, and librarians. It features a premium glassmorphism UI and is fully integrated with Firebase for a seamless, serverless backend experience.
 
 ---
